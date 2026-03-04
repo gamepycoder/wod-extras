@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module simple_socket</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">simple_socket</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:c%3A%5Cusers%5Cnew%5Cdocuments%5Ccoding%5Cpython%5Cto_work_on%5Cwar-of-dots-%5Csimple_socket.py">c:\users\new\documents\coding\python\to_work_on\war-of-dots-\simple_socket.py</a></td></tr></table>
+    <p></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="socket.html">socket</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="simple_socket.html#Client">Client</a>
+</dt><dt class="heading-text"><a href="simple_socket.html#Server">Server</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Client">class <strong>Client</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Client">Client</a>(servip:&nbsp;str,&nbsp;port:&nbsp;int)&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+A&nbsp;simple&nbsp;socket&nbsp;client.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Client-__init__"><strong>__init__</strong></a>(self, servip: str, port: int) -&gt; None</dt><dd><span class="code">Initializes&nbsp;the&nbsp;client&nbsp;with&nbsp;addr&nbsp;details.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;servip&nbsp;(str):&nbsp;server&nbsp;ip&nbsp;address<br>
+&nbsp;&nbsp;&nbsp;&nbsp;port&nbsp;(int):&nbsp;port</span></dd></dl>
+
+<dl><dt><a name="Client-close"><strong>close</strong></a>(self) -&gt; None</dt><dd><span class="code">Closes&nbsp;the&nbsp;socket</span></dd></dl>
+
+<dl><dt><a name="Client-connect"><strong>connect</strong></a>(self) -&gt; None</dt><dd><span class="code">Attempts&nbsp;to&nbsp;establish&nbsp;a&nbsp;connection.</span></dd></dl>
+
+<dl><dt><a name="Client-rcv"><strong>rcv</strong></a>(self) -&gt; bytes</dt><dd><span class="code">Receives&nbsp;bytes&nbsp;based&nbsp;on&nbsp;the&nbsp;header&nbsp;length.</span></dd></dl>
+
+<dl><dt><a name="Client-send"><strong>send</strong></a>(self, msg: bytes) -&gt; None</dt><dd><span class="code">Sends&nbsp;bytes&nbsp;to&nbsp;the&nbsp;server&nbsp;with&nbsp;a&nbsp;fixed-width&nbsp;header.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;msg&nbsp;(bytes):&nbsp;The&nbsp;bytes&nbsp;to&nbsp;send</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Server">class <strong>Server</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Server">Server</a>(ip:&nbsp;str,&nbsp;port:&nbsp;int)&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+A&nbsp;simple&nbsp;socket&nbsp;server<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Server-__init__"><strong>__init__</strong></a>(self, ip: str, port: int) -&gt; None</dt><dd><span class="code">Defines&nbsp;the&nbsp;server&nbsp;addr.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ip&nbsp;(str):&nbsp;server&nbsp;ip&nbsp;address<br>
+&nbsp;&nbsp;&nbsp;&nbsp;port&nbsp;(int):&nbsp;port</span></dd></dl>
+
+<dl><dt><a name="Server-accept"><strong>accept</strong></a>(self) -&gt; tuple</dt><dd><span class="code">Accepts&nbsp;a&nbsp;connection.&nbsp;Returns&nbsp;a&nbsp;socket&nbsp;and&nbsp;an&nbsp;address.</span></dd></dl>
+
+<dl><dt><a name="Server-close"><strong>close</strong></a>(self, conn: socket.socket) -&gt; None</dt><dd><span class="code">Closes&nbsp;a&nbsp;specific&nbsp;connection&nbsp;and&nbsp;removes&nbsp;it&nbsp;from&nbsp;the&nbsp;list&nbsp;of&nbsp;connections.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;conn&nbsp;(socket.socket):&nbsp;connection&nbsp;to&nbsp;remove.</span></dd></dl>
+
+<dl><dt><a name="Server-lsn"><strong>lsn</strong></a>(self, conns: int = 0) -&gt; None</dt><dd><span class="code">Starts&nbsp;listening&nbsp;for&nbsp;connections.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;conns&nbsp;(int,&nbsp;optional):&nbsp;How&nbsp;many&nbsp;connections&nbsp;to&nbsp;listen&nbsp;for,&nbsp;Defaults&nbsp;to&nbsp;0&nbsp;(inf).</span></dd></dl>
+
+<dl><dt><a name="Server-rcv"><strong>rcv</strong></a>(self, conn: socket.socket) -&gt; bytes</dt><dd><span class="code">Receives&nbsp;bytes&nbsp;from&nbsp;a&nbsp;specific&nbsp;connection.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;conn&nbsp;(socket.socket):&nbsp;connection&nbsp;to&nbsp;rcv&nbsp;from.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;bytes:&nbsp;the&nbsp;received&nbsp;message.</span></dd></dl>
+
+<dl><dt><a name="Server-send"><strong>send</strong></a>(self, conns: list, msg: bytes) -&gt; None</dt><dd><span class="code">Sends&nbsp;a&nbsp;byte&nbsp;message&nbsp;to&nbsp;chosen&nbsp;connections.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;conns&nbsp;(list):&nbsp;connections&nbsp;to&nbsp;send&nbsp;to<br>
+&nbsp;&nbsp;&nbsp;&nbsp;msg&nbsp;(bytes):&nbsp;message&nbsp;in&nbsp;bytes</span></dd></dl>
+
+<dl><dt><a name="Server-start"><strong>start</strong></a>(self) -&gt; None</dt><dd><span class="code">Starts&nbsp;the&nbsp;server.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>FORMAT</strong> = 'utf-8'<br>
+<strong>HEADER</strong> = 64</td></tr></table>
+</body></html>

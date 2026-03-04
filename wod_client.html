@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module wod_client</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">wod_client</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:c%3A%5Cusers%5Cnew%5Cdocuments%5Ccoding%5Cpython%5Cto_work_on%5Cwar-of-dots-%5Cwod_client.py">c:\users\new\documents\coding\python\to_work_on\war-of-dots-\wod_client.py</a></td></tr></table>
+    <p></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="math.html">math</a><br>
+<a href="numpy.html">numpy</a><br>
+</td><td class="multicolumn"><a href="orjson.html">orjson</a><br>
+<a href="pygame.html">pygame</a><br>
+</td><td class="multicolumn"><a href="random.html">random</a><br>
+<a href="simple_socket.html">simple_socket</a><br>
+</td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="wod_client.html#Game">Game</a>
+</dt><dt class="heading-text"><a href="wod_client.html#WorldInfo">WorldInfo</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Game">class <strong>Game</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Game">Game</a>(title:&nbsp;str)&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Represents&nbsp;the&nbsp;client-side&nbsp;game&nbsp;application,&nbsp;handling&nbsp;the&nbsp;connection&nbsp;to&nbsp;the&nbsp;server,&nbsp;receiving&nbsp;terrain&nbsp;and&nbsp;game&nbsp;state&nbsp;information,<br>
+and&nbsp;managing&nbsp;the&nbsp;player&nbsp;input&nbsp;and&nbsp;rendering&nbsp;of&nbsp;the&nbsp;game&nbsp;world.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Game-__init__"><strong>__init__</strong></a>(self, title: str) -&gt; None</dt><dd><span class="code">Initializes&nbsp;the&nbsp;<a href="#Game">Game</a>&nbsp;client,&nbsp;connects&nbsp;to&nbsp;the&nbsp;server,&nbsp;receives&nbsp;initial&nbsp;terrain&nbsp;and&nbsp;game&nbsp;state&nbsp;information,<br>
+and&nbsp;sets&nbsp;up&nbsp;the&nbsp;game&nbsp;window&nbsp;and&nbsp;rendering&nbsp;parameters.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;title&nbsp;(str):&nbsp;The&nbsp;title&nbsp;of&nbsp;the&nbsp;game&nbsp;window</span></dd></dl>
+
+<dl><dt><a name="Game-clamp_camera"><strong>clamp_camera</strong></a>(self) -&gt; None</dt><dd><span class="code">Clamps&nbsp;the&nbsp;camera&nbsp;position&nbsp;to&nbsp;the&nbsp;world&nbsp;boundaries.</span></dd></dl>
+
+<dl><dt><a name="Game-create_dynamic_surface"><strong>create_dynamic_surface</strong></a>(self, z: float) -&gt; pygame.Surface</dt><dd><span class="code">Creates&nbsp;a&nbsp;dynamic&nbsp;surface&nbsp;for&nbsp;drawing&nbsp;game&nbsp;elements&nbsp;scaled&nbsp;by&nbsp;zoom&nbsp;level.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;z&nbsp;(float):&nbsp;The&nbsp;zoom&nbsp;level.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;pygame.Surface:&nbsp;The&nbsp;dynamic&nbsp;surface&nbsp;for&nbsp;drawing&nbsp;game&nbsp;elements&nbsp;at&nbsp;the&nbsp;given&nbsp;zoom&nbsp;level.</span></dd></dl>
+
+<dl><dt><a name="Game-create_fog_surface"><strong>create_fog_surface</strong></a>(self, z: float) -&gt; pygame.Surface</dt><dd><span class="code">Creates&nbsp;a&nbsp;fog&nbsp;surface&nbsp;for&nbsp;drawing&nbsp;fog&nbsp;of&nbsp;war&nbsp;effects&nbsp;scaled&nbsp;by&nbsp;zoom&nbsp;level.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;z&nbsp;(float):&nbsp;The&nbsp;zoom&nbsp;level.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;pygame.Surface:&nbsp;The&nbsp;fog&nbsp;surface&nbsp;for&nbsp;drawing&nbsp;fog&nbsp;of&nbsp;war&nbsp;effects&nbsp;at&nbsp;the&nbsp;given&nbsp;zoom&nbsp;level.</span></dd></dl>
+
+<dl><dt><a name="Game-draw"><strong>draw</strong></a>(self) -&gt; None</dt><dd><span class="code">Draws&nbsp;the&nbsp;game&nbsp;world,&nbsp;including&nbsp;the&nbsp;terrain,&nbsp;cities,&nbsp;troops,&nbsp;vision,&nbsp;and&nbsp;borders,<br>
+as&nbsp;well&nbsp;as&nbsp;any&nbsp;paths&nbsp;being&nbsp;drawn&nbsp;by&nbsp;the&nbsp;player&nbsp;and&nbsp;pause&nbsp;text&nbsp;if&nbsp;the&nbsp;game&nbsp;is&nbsp;paused.</span></dd></dl>
+
+<dl><dt><a name="Game-draw_border"><strong>draw_border</strong></a>(self, border_grid: np.ndarray, fog: pygame.Surface, z: float) -&gt; None</dt><dd><span class="code">Draws&nbsp;the&nbsp;border&nbsp;on&nbsp;the&nbsp;fog&nbsp;surface.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;border_grid&nbsp;(np.ndarray):&nbsp;The&nbsp;border&nbsp;grid&nbsp;data.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;fog&nbsp;(pygame.Surface):&nbsp;The&nbsp;fog&nbsp;surface&nbsp;to&nbsp;draw&nbsp;on.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;z&nbsp;(float):&nbsp;The&nbsp;zoom&nbsp;level.</span></dd></dl>
+
+<dl><dt><a name="Game-draw_cities"><strong>draw_cities</strong></a>(self, cities: list, dynamic: pygame.Surface, z: float) -&gt; None</dt><dd><span class="code">Draws&nbsp;cities&nbsp;on&nbsp;the&nbsp;dynamic&nbsp;surface.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;cities&nbsp;(list):&nbsp;List&nbsp;of&nbsp;city&nbsp;data&nbsp;(position,&nbsp;cid,&nbsp;path,&nbsp;owner).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dynamic&nbsp;(pygame.Surface):&nbsp;The&nbsp;dynamic&nbsp;surface&nbsp;to&nbsp;draw&nbsp;on.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;z&nbsp;(float):&nbsp;The&nbsp;zoom&nbsp;level.</span></dd></dl>
+
+<dl><dt><a name="Game-draw_city"><strong>draw_city</strong></a>(
+    self,
+    color: tuple,
+    position: tuple,
+    dynamic: pygame.Surface,
+    z: float
+) -&gt; None</dt><dd><span class="code">Draws&nbsp;a&nbsp;city&nbsp;on&nbsp;the&nbsp;dynamic&nbsp;surface.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;color&nbsp;(tuple):&nbsp;The&nbsp;color&nbsp;of&nbsp;the&nbsp;city.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;position&nbsp;(tuple):&nbsp;The&nbsp;position&nbsp;of&nbsp;the&nbsp;city.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dynamic&nbsp;(pygame.Surface):&nbsp;The&nbsp;dynamic&nbsp;surface&nbsp;to&nbsp;draw&nbsp;on.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;z&nbsp;(float):&nbsp;The&nbsp;zoom&nbsp;level.</span></dd></dl>
+
+<dl><dt><a name="Game-draw_city_paths"><strong>draw_city_paths</strong></a>(self, dynamic: pygame.Surface, z: float) -&gt; None</dt><dd><span class="code">Draws&nbsp;city&nbsp;paths&nbsp;on&nbsp;the&nbsp;dynamic&nbsp;surface.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dynamic&nbsp;(pygame.Surface):&nbsp;The&nbsp;dynamic&nbsp;surface&nbsp;to&nbsp;draw&nbsp;on.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;z&nbsp;(float):&nbsp;The&nbsp;zoom&nbsp;level.</span></dd></dl>
+
+<dl><dt><a name="Game-draw_pause_text"><strong>draw_pause_text</strong></a>(self, fog: pygame.Surface) -&gt; None</dt><dd><span class="code">Draws&nbsp;the&nbsp;pause&nbsp;text&nbsp;on&nbsp;the&nbsp;fog&nbsp;surface.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;fog&nbsp;(pygame.Surface):&nbsp;The&nbsp;fog&nbsp;surface&nbsp;to&nbsp;draw&nbsp;on.</span></dd></dl>
+
+<dl><dt><a name="Game-draw_troop_paths"><strong>draw_troop_paths</strong></a>(self, dynamic: pygame.Surface, z: float) -&gt; None</dt><dd><span class="code">Draws&nbsp;troop&nbsp;paths&nbsp;on&nbsp;the&nbsp;dynamic&nbsp;surface.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dynamic&nbsp;(pygame.Surface):&nbsp;The&nbsp;dynamic&nbsp;surface&nbsp;to&nbsp;draw&nbsp;on.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;z&nbsp;(float):&nbsp;The&nbsp;zoom&nbsp;level.</span></dd></dl>
+
+<dl><dt><a name="Game-draw_troops"><strong>draw_troops</strong></a>(self, troops: list, dynamic: pygame.Surface, z: float) -&gt; None</dt><dd><span class="code">Draws&nbsp;troops&nbsp;on&nbsp;the&nbsp;dynamic&nbsp;surface.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;troops&nbsp;(list):&nbsp;List&nbsp;of&nbsp;troop&nbsp;data&nbsp;(position,&nbsp;tid,&nbsp;owner,&nbsp;path,&nbsp;health).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dynamic&nbsp;(pygame.Surface):&nbsp;The&nbsp;dynamic&nbsp;surface&nbsp;to&nbsp;draw&nbsp;on.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;z&nbsp;(float):&nbsp;The&nbsp;zoom&nbsp;level.</span></dd></dl>
+
+<dl><dt><a name="Game-draw_vision"><strong>draw_vision</strong></a>(self, vision_grid: np.ndarray, fog: pygame.Surface, z: float) -&gt; None</dt><dd><span class="code">Draws&nbsp;the&nbsp;vision&nbsp;grid&nbsp;on&nbsp;the&nbsp;fog&nbsp;surface.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;vision_grid&nbsp;(np.ndarray):&nbsp;The&nbsp;vision&nbsp;grid&nbsp;data.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;fog&nbsp;(pygame.Surface):&nbsp;The&nbsp;fog&nbsp;surface&nbsp;to&nbsp;draw&nbsp;on.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;z&nbsp;(float):&nbsp;The&nbsp;zoom&nbsp;level.</span></dd></dl>
+
+<dl><dt><a name="Game-extend_city_path"><strong>extend_city_path</strong></a>(self, pos: tuple[int, int]) -&gt; None</dt><dd><span class="code">Extends&nbsp;the&nbsp;path&nbsp;for&nbsp;a&nbsp;city.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;pos&nbsp;(tuple[int,&nbsp;int]):&nbsp;The&nbsp;position&nbsp;in&nbsp;screen&nbsp;space&nbsp;to&nbsp;extend&nbsp;the&nbsp;path&nbsp;to.</span></dd></dl>
+
+<dl><dt><a name="Game-extend_troop_path"><strong>extend_troop_path</strong></a>(self, pos: tuple[int, int]) -&gt; None</dt><dd><span class="code">Extends&nbsp;the&nbsp;path&nbsp;for&nbsp;a&nbsp;troop.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;pos&nbsp;(tuple[int,&nbsp;int]):&nbsp;The&nbsp;position&nbsp;in&nbsp;screen&nbsp;space&nbsp;to&nbsp;extend&nbsp;the&nbsp;path&nbsp;to.</span></dd></dl>
+
+<dl><dt><a name="Game-find_city_at_click"><strong>find_city_at_click</strong></a>(self, mx: int, my: int) -&gt; int</dt><dd><span class="code">Finds&nbsp;a&nbsp;city&nbsp;at&nbsp;the&nbsp;given&nbsp;screen&nbsp;coordinates.<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;mx&nbsp;(int):&nbsp;The&nbsp;x-coordinate&nbsp;in&nbsp;screen&nbsp;space.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;my&nbsp;(int):&nbsp;The&nbsp;y-coordinate&nbsp;in&nbsp;screen&nbsp;space.<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;int:&nbsp;The&nbsp;city&nbsp;ID&nbsp;of&nbsp;the&nbsp;selected&nbsp;city,&nbsp;or&nbsp;None&nbsp;if&nbsp;no&nbsp;city&nbsp;is&nbsp;selected.</span></dd></dl>
+
+<dl><dt><a name="Game-find_troop_at_click"><strong>find_troop_at_click</strong></a>(self, mx: int, my: int) -&gt; int</dt><dd><span class="code">Finds&nbsp;a&nbsp;troop&nbsp;at&nbsp;the&nbsp;given&nbsp;screen&nbsp;coordinates.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;mx&nbsp;(int):&nbsp;The&nbsp;x-coordinate&nbsp;in&nbsp;screen&nbsp;space.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;my&nbsp;(int):&nbsp;The&nbsp;y-coordinate&nbsp;in&nbsp;screen&nbsp;space.<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;int:&nbsp;The&nbsp;troop&nbsp;ID&nbsp;of&nbsp;the&nbsp;selected&nbsp;troop,&nbsp;or&nbsp;None&nbsp;if&nbsp;no&nbsp;troop&nbsp;is&nbsp;selected.</span></dd></dl>
+
+<dl><dt><a name="Game-get_zoom"><strong>get_zoom</strong></a>(self, zoom_idx: int) -&gt; float</dt><dd><span class="code">Returns&nbsp;the&nbsp;zoom&nbsp;level&nbsp;for&nbsp;a&nbsp;given&nbsp;zoom&nbsp;index.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;zoom_idx&nbsp;(int):&nbsp;The&nbsp;zoom&nbsp;index&nbsp;to&nbsp;get&nbsp;the&nbsp;zoom&nbsp;level&nbsp;for.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;float:&nbsp;The&nbsp;zoom&nbsp;level&nbsp;for&nbsp;the&nbsp;given&nbsp;zoom&nbsp;index.</span></dd></dl>
+
+<dl><dt><a name="Game-handle_events"><strong>handle_events</strong></a>(self) -&gt; None</dt><dd><span class="code">Handles&nbsp;player&nbsp;input&nbsp;events,&nbsp;including&nbsp;mouse&nbsp;and&nbsp;keyboard&nbsp;events&nbsp;for&nbsp;controlling&nbsp;the&nbsp;camera,<br>
+selecting&nbsp;troops&nbsp;and&nbsp;cities,&nbsp;and&nbsp;submitting&nbsp;paths&nbsp;to&nbsp;the&nbsp;server.</span></dd></dl>
+
+<dl><dt><a name="Game-handle_key_down"><strong>handle_key_down</strong></a>(self, e: pygame.event.Event) -&gt; None</dt><dd><span class="code">Handles&nbsp;key&nbsp;down&nbsp;events&nbsp;for&nbsp;various&nbsp;game&nbsp;actions.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;e&nbsp;(pygame.event.Event):&nbsp;The&nbsp;key&nbsp;down&nbsp;event</span></dd></dl>
+
+<dl><dt><a name="Game-handle_left_click"><strong>handle_left_click</strong></a>(self, e: pygame.event.Event) -&gt; None</dt><dd><span class="code">Handles&nbsp;left&nbsp;mouse&nbsp;button&nbsp;clicks&nbsp;for&nbsp;selecting&nbsp;troops&nbsp;or&nbsp;cities.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;e&nbsp;(pygame.event.Event):&nbsp;The&nbsp;left&nbsp;mouse&nbsp;button&nbsp;down&nbsp;event</span></dd></dl>
+
+<dl><dt><a name="Game-handle_mouse_down"><strong>handle_mouse_down</strong></a>(self, e: pygame.event.Event) -&gt; None</dt><dd><span class="code">Handles&nbsp;mouse&nbsp;button&nbsp;down&nbsp;events&nbsp;for&nbsp;starting&nbsp;camera&nbsp;panning&nbsp;or&nbsp;selecting&nbsp;troops&nbsp;and&nbsp;cities.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;e&nbsp;(pygame.event.Event):&nbsp;The&nbsp;mouse&nbsp;button&nbsp;down&nbsp;event</span></dd></dl>
+
+<dl><dt><a name="Game-handle_mouse_motion"><strong>handle_mouse_motion</strong></a>(self, e: pygame.event.Event) -&gt; None</dt><dd><span class="code">Handles&nbsp;mouse&nbsp;motion&nbsp;events&nbsp;for&nbsp;drawing&nbsp;paths&nbsp;or&nbsp;panning&nbsp;the&nbsp;camera.<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;e&nbsp;(pygame.event.Event):&nbsp;The&nbsp;mouse&nbsp;motion&nbsp;event</span></dd></dl>
+
+<dl><dt><a name="Game-handle_mouse_up"><strong>handle_mouse_up</strong></a>(self, e: pygame.event.Event) -&gt; None</dt><dd><span class="code">Handles&nbsp;mouse&nbsp;button&nbsp;up&nbsp;events&nbsp;for&nbsp;stopping&nbsp;camera&nbsp;panning&nbsp;or&nbsp;finishing&nbsp;path&nbsp;drawing.<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;e&nbsp;(pygame.event.Event):&nbsp;The&nbsp;mouse&nbsp;button&nbsp;up&nbsp;event</span></dd></dl>
+
+<dl><dt><a name="Game-handle_mouse_wheel"><strong>handle_mouse_wheel</strong></a>(self, e: pygame.event.Event) -&gt; None</dt><dd><span class="code">Handles&nbsp;mouse&nbsp;wheel&nbsp;events&nbsp;for&nbsp;zooming&nbsp;in&nbsp;and&nbsp;out.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;e&nbsp;(pygame.event.Event):&nbsp;The&nbsp;mouse&nbsp;wheel&nbsp;event</span></dd></dl>
+
+<dl><dt><a name="Game-handle_paused_key_down"><strong>handle_paused_key_down</strong></a>(self, e: pygame.event.Event) -&gt; None</dt><dd><span class="code">Handles&nbsp;key&nbsp;down&nbsp;events&nbsp;when&nbsp;the&nbsp;game&nbsp;is&nbsp;paused.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;e&nbsp;(pygame.event.Event):&nbsp;The&nbsp;paused&nbsp;key&nbsp;down&nbsp;event</span></dd></dl>
+
+<dl><dt><a name="Game-pan_camera"><strong>pan_camera</strong></a>(self, pos: tuple[int, int]) -&gt; None</dt><dd><span class="code">Pans&nbsp;the&nbsp;camera&nbsp;to&nbsp;a&nbsp;new&nbsp;position.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;pos&nbsp;(tuple[int,&nbsp;int]):&nbsp;The&nbsp;position&nbsp;in&nbsp;screen&nbsp;space&nbsp;to&nbsp;pan&nbsp;the&nbsp;camera&nbsp;to.</span></dd></dl>
+
+<dl><dt><a name="Game-remove_existing_city_path"><strong>remove_existing_city_path</strong></a>(self, cid: int) -&gt; None</dt><dd><span class="code">Removes&nbsp;an&nbsp;existing&nbsp;path&nbsp;for&nbsp;a&nbsp;city.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;cid&nbsp;(int):&nbsp;The&nbsp;city&nbsp;ID&nbsp;to&nbsp;remove&nbsp;the&nbsp;path&nbsp;for.</span></dd></dl>
+
+<dl><dt><a name="Game-remove_existing_troop_path"><strong>remove_existing_troop_path</strong></a>(self, tid: int) -&gt; None</dt><dd><span class="code">Removes&nbsp;an&nbsp;existing&nbsp;path&nbsp;for&nbsp;a&nbsp;troop.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tid&nbsp;(int):&nbsp;The&nbsp;troop&nbsp;ID&nbsp;to&nbsp;remove&nbsp;the&nbsp;path&nbsp;for.</span></dd></dl>
+
+<dl><dt><a name="Game-run_game"><strong>run_game</strong></a>(self) -&gt; None</dt><dd><span class="code">Runs&nbsp;the&nbsp;main&nbsp;game&nbsp;loop,&nbsp;handling&nbsp;player&nbsp;input,&nbsp;rendering&nbsp;the&nbsp;game&nbsp;world,<br>
+and&nbsp;communicating&nbsp;with&nbsp;the&nbsp;server&nbsp;for&nbsp;game&nbsp;state&nbsp;updates.</span></dd></dl>
+
+<dl><dt><a name="Game-set_zoom_index"><strong>set_zoom_index</strong></a>(self, new_idx: int, screen_pos: tuple[int, int]) -&gt; None</dt><dd><span class="code">Sets&nbsp;the&nbsp;zoom&nbsp;index&nbsp;to&nbsp;a&nbsp;new&nbsp;value,&nbsp;adjusting&nbsp;the&nbsp;camera&nbsp;position&nbsp;accordingly.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;new_idx&nbsp;(int):&nbsp;The&nbsp;new&nbsp;zoom&nbsp;index.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;screen_pos&nbsp;(tuple[int,&nbsp;int]):&nbsp;The&nbsp;position&nbsp;in&nbsp;screen&nbsp;space&nbsp;to&nbsp;maintain&nbsp;the&nbsp;same&nbsp;world&nbsp;position.</span></dd></dl>
+
+<dl><dt><a name="Game-start_city_path"><strong>start_city_path</strong></a>(self, cid: int, mx: int, my: int) -&gt; None</dt><dd><span class="code">Starts&nbsp;drawing&nbsp;a&nbsp;path&nbsp;for&nbsp;a&nbsp;city.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;cid&nbsp;(int):&nbsp;The&nbsp;city&nbsp;ID&nbsp;to&nbsp;start&nbsp;drawing&nbsp;a&nbsp;path&nbsp;for.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;mx&nbsp;(int):&nbsp;The&nbsp;x-coordinate&nbsp;in&nbsp;screen&nbsp;space.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;my&nbsp;(int):&nbsp;The&nbsp;y-coordinate&nbsp;in&nbsp;screen&nbsp;space.</span></dd></dl>
+
+<dl><dt><a name="Game-start_troop_path"><strong>start_troop_path</strong></a>(self, tid: int, mx: int, my: int) -&gt; None</dt><dd><span class="code">Starts&nbsp;drawing&nbsp;a&nbsp;path&nbsp;for&nbsp;a&nbsp;troop.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tid&nbsp;(int):&nbsp;The&nbsp;troop&nbsp;ID&nbsp;to&nbsp;start&nbsp;drawing&nbsp;a&nbsp;path&nbsp;for.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;mx&nbsp;(int):&nbsp;The&nbsp;x-coordinate&nbsp;in&nbsp;screen&nbsp;space.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;my&nbsp;(int):&nbsp;The&nbsp;y-coordinate&nbsp;in&nbsp;screen&nbsp;space.</span></dd></dl>
+
+<dl><dt><a name="Game-submit_paths"><strong>submit_paths</strong></a>(self) -&gt; None</dt><dd><span class="code">Submits&nbsp;the&nbsp;currently&nbsp;drawn&nbsp;paths&nbsp;for&nbsp;troops&nbsp;and&nbsp;cities&nbsp;to&nbsp;the&nbsp;server,&nbsp;and&nbsp;resets&nbsp;the&nbsp;path&nbsp;drawing&nbsp;state.</span></dd></dl>
+
+<dl><dt><a name="Game-update_draw_info"><strong>update_draw_info</strong></a>(self) -&gt; None</dt><dd><span class="code">Updates&nbsp;the&nbsp;draw_info&nbsp;attribute&nbsp;with&nbsp;data&nbsp;received&nbsp;from&nbsp;the&nbsp;client.</span></dd></dl>
+
+<dl><dt><a name="Game-zoom_in_at"><strong>zoom_in_at</strong></a>(self, screen_pos: tuple[int, int]) -&gt; None</dt><dd><span class="code">Zooms&nbsp;in&nbsp;at&nbsp;a&nbsp;specific&nbsp;screen&nbsp;position.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;screen_pos&nbsp;(tuple[int,&nbsp;int]):&nbsp;The&nbsp;position&nbsp;in&nbsp;screen&nbsp;space&nbsp;to&nbsp;zoom&nbsp;in&nbsp;at.</span></dd></dl>
+
+<dl><dt><a name="Game-zoom_out_at"><strong>zoom_out_at</strong></a>(self, screen_pos: tuple[int, int]) -&gt; None</dt><dd><span class="code">Zooms&nbsp;out&nbsp;at&nbsp;a&nbsp;specific&nbsp;screen&nbsp;position.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;screen_pos&nbsp;(tuple[int,&nbsp;int]):&nbsp;The&nbsp;position&nbsp;in&nbsp;screen&nbsp;space&nbsp;to&nbsp;zoom&nbsp;out&nbsp;at.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="WorldInfo">class <strong>WorldInfo</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#WorldInfo">WorldInfo</a>(players:&nbsp;int)&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Holds&nbsp;information&nbsp;about&nbsp;the&nbsp;world&nbsp;size&nbsp;and&nbsp;player&nbsp;count,<br>
+and&nbsp;calculates&nbsp;the&nbsp;world&nbsp;size&nbsp;based&nbsp;on&nbsp;the&nbsp;player&nbsp;count.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="WorldInfo-__init__"><strong>__init__</strong></a>(self, players: int) -&gt; None</dt><dd><span class="code">Initializes&nbsp;the&nbsp;<a href="#WorldInfo">WorldInfo</a>&nbsp;with&nbsp;the&nbsp;number&nbsp;of&nbsp;players&nbsp;and&nbsp;calculates&nbsp;the&nbsp;world&nbsp;size.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;players&nbsp;(int):&nbsp;The&nbsp;number&nbsp;of&nbsp;players&nbsp;in&nbsp;the&nbsp;world</span></dd></dl>
+
+<dl><dt><a name="WorldInfo-calculate_size"><strong>calculate_size</strong></a>(self) -&gt; None</dt><dd><span class="code">Calculates&nbsp;the&nbsp;world&nbsp;size&nbsp;based&nbsp;on&nbsp;the&nbsp;number&nbsp;of&nbsp;players,<br>
+cities&nbsp;per&nbsp;player,&nbsp;area&nbsp;per&nbsp;city,&nbsp;and&nbsp;aspect&nbsp;ratio.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-dir_dis_to_xy"><strong>dir_dis_to_xy</strong></a>(direction: float, distance: float) -&gt; tuple</dt><dd><span class="code">Converts&nbsp;a&nbsp;direction&nbsp;and&nbsp;distance&nbsp;to&nbsp;an&nbsp;x,&nbsp;y&nbsp;offset.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;direction&nbsp;(float):&nbsp;Direction&nbsp;in&nbsp;degrees<br>
+&nbsp;&nbsp;&nbsp;&nbsp;distance&nbsp;(float):&nbsp;Distance&nbsp;in&nbsp;that&nbsp;direction<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tuple:&nbsp;The&nbsp;x,&nbsp;y&nbsp;offset</span></dd></dl>
+ <dl><dt><a name="-interp"><strong>interp</strong></a>(threshold: float, a: float, b: float) -&gt; float</dt><dd><span class="code">Interpolates&nbsp;a&nbsp;value&nbsp;between&nbsp;two&nbsp;values&nbsp;based&nbsp;on&nbsp;a&nbsp;threshold.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;threshold&nbsp;(float):&nbsp;The&nbsp;threshold&nbsp;value&nbsp;to&nbsp;interpolate&nbsp;against<br>
+&nbsp;&nbsp;&nbsp;&nbsp;a&nbsp;(float):&nbsp;The&nbsp;first&nbsp;value<br>
+&nbsp;&nbsp;&nbsp;&nbsp;b&nbsp;(float):&nbsp;The&nbsp;second&nbsp;value<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;float:&nbsp;The&nbsp;interpolated&nbsp;value&nbsp;between&nbsp;a&nbsp;and&nbsp;b&nbsp;based&nbsp;on&nbsp;the&nbsp;threshold</span></dd></dl>
+ <dl><dt><a name="-marching_squares"><strong>marching_squares</strong></a>(
+    grid: np.ndarray,
+    cell_size: float,
+    rows: int,
+    cols: int,
+    threshold: float
+) -&gt; list</dt><dd><span class="code">Performs&nbsp;marching&nbsp;squares&nbsp;on&nbsp;a&nbsp;grid&nbsp;to&nbsp;extract&nbsp;contour&nbsp;lines.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;grid&nbsp;(np.ndarray):&nbsp;The&nbsp;grid&nbsp;to&nbsp;perform&nbsp;marching&nbsp;squares&nbsp;on<br>
+&nbsp;&nbsp;&nbsp;&nbsp;cell_size&nbsp;(float):&nbsp;The&nbsp;size&nbsp;of&nbsp;each&nbsp;cell&nbsp;in&nbsp;the&nbsp;grid<br>
+&nbsp;&nbsp;&nbsp;&nbsp;rows&nbsp;(int):&nbsp;The&nbsp;number&nbsp;of&nbsp;rows&nbsp;in&nbsp;the&nbsp;grid<br>
+&nbsp;&nbsp;&nbsp;&nbsp;cols&nbsp;(int):&nbsp;The&nbsp;number&nbsp;of&nbsp;columns&nbsp;in&nbsp;the&nbsp;grid<br>
+&nbsp;&nbsp;&nbsp;&nbsp;threshold&nbsp;(float):&nbsp;The&nbsp;threshold&nbsp;value&nbsp;to&nbsp;use&nbsp;for&nbsp;contour&nbsp;extraction<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;list:&nbsp;The&nbsp;list&nbsp;of&nbsp;segments&nbsp;extracted&nbsp;from&nbsp;the&nbsp;grid</span></dd></dl>
+ <dl><dt><a name="-marching_squares_layers"><strong>marching_squares_layers</strong></a>(
+    grid: np.ndarray,
+    cell_size: float,
+    rows: int,
+    cols: int,
+    thresholds: list[float]
+) -&gt; list</dt><dd><span class="code">Performs&nbsp;marching&nbsp;squares&nbsp;on&nbsp;a&nbsp;grid&nbsp;to&nbsp;extract&nbsp;polygonal&nbsp;regions&nbsp;for&nbsp;multiple&nbsp;thresholds,&nbsp;creating&nbsp;layers&nbsp;of&nbsp;polygons.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;grid&nbsp;(np.ndarray):&nbsp;The&nbsp;grid&nbsp;to&nbsp;perform&nbsp;marching&nbsp;squares&nbsp;on<br>
+&nbsp;&nbsp;&nbsp;&nbsp;cell_size&nbsp;(float):&nbsp;The&nbsp;size&nbsp;of&nbsp;each&nbsp;cell&nbsp;in&nbsp;the&nbsp;grid<br>
+&nbsp;&nbsp;&nbsp;&nbsp;rows&nbsp;(int):&nbsp;The&nbsp;number&nbsp;of&nbsp;rows&nbsp;in&nbsp;the&nbsp;grid<br>
+&nbsp;&nbsp;&nbsp;&nbsp;cols&nbsp;(int):&nbsp;The&nbsp;number&nbsp;of&nbsp;columns&nbsp;in&nbsp;the&nbsp;grid<br>
+&nbsp;&nbsp;&nbsp;&nbsp;thresholds&nbsp;(list[float]):&nbsp;The&nbsp;list&nbsp;of&nbsp;threshold&nbsp;values&nbsp;to&nbsp;use&nbsp;for&nbsp;polygon&nbsp;extraction<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;list:&nbsp;The&nbsp;list&nbsp;of&nbsp;layers&nbsp;of&nbsp;polygons&nbsp;extracted&nbsp;from&nbsp;the&nbsp;grid</span></dd></dl>
+ <dl><dt><a name="-marching_squares_poly"><strong>marching_squares_poly</strong></a>(
+    grid: np.ndarray,
+    cell_size: float,
+    rows: int,
+    cols: int,
+    threshold: float
+) -&gt; list</dt><dd><span class="code">Performs&nbsp;marching&nbsp;squares&nbsp;on&nbsp;a&nbsp;grid&nbsp;to&nbsp;extract&nbsp;polygonal&nbsp;regions.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;grid&nbsp;(np.ndarray):&nbsp;The&nbsp;grid&nbsp;to&nbsp;perform&nbsp;marching&nbsp;squares&nbsp;on<br>
+&nbsp;&nbsp;&nbsp;&nbsp;cell_size&nbsp;(float):&nbsp;The&nbsp;size&nbsp;of&nbsp;each&nbsp;cell&nbsp;in&nbsp;the&nbsp;grid<br>
+&nbsp;&nbsp;&nbsp;&nbsp;rows&nbsp;(int):&nbsp;The&nbsp;number&nbsp;of&nbsp;rows&nbsp;in&nbsp;the&nbsp;grid<br>
+&nbsp;&nbsp;&nbsp;&nbsp;cols&nbsp;(int):&nbsp;The&nbsp;number&nbsp;of&nbsp;columns&nbsp;in&nbsp;the&nbsp;grid<br>
+&nbsp;&nbsp;&nbsp;&nbsp;threshold&nbsp;(float):&nbsp;The&nbsp;threshold&nbsp;value&nbsp;to&nbsp;use&nbsp;for&nbsp;polygon&nbsp;extraction<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;list:&nbsp;The&nbsp;list&nbsp;of&nbsp;polygons&nbsp;extracted&nbsp;from&nbsp;the&nbsp;grid</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>AREA_PER_CITIES</strong> = 80000<br>
+<strong>CELL_SIZE</strong> = 20<br>
+<strong>CITIES_PER_PLAYER</strong> = 5<br>
+<strong>CITY_COLOR</strong> = (255, 215, 0)<br>
+<strong>CITY_R</strong> = 15<br>
+<strong>COLORS</strong> = [(255, 0, 0), (0, 0, 255), (255, 150, 0), (175, 0, 175), (0, 175, 0), (0, 255, 255)]<br>
+<strong>FOREST</strong> = &lt;constants.TerrainType object&gt;<br>
+<strong>HILL</strong> = &lt;constants.TerrainType object&gt;<br>
+<strong>MOUNTAIN</strong> = &lt;constants.TerrainType object&gt;<br>
+<strong>PATH_SPACING</strong> = 100<br>
+<strong>PLAINS</strong> = &lt;constants.TerrainType object&gt;<br>
+<strong>PORTS</strong> = [1200, 1201, 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1211, 1212, 1213, 1214, 1215, 1216, 1217, 1218, 1219, ...]<br>
+<strong>RATIO</strong> = 0.5625<br>
+<strong>TABLE</strong> = {1: [['v0', 'p_top', 'p_left']], 2: [['v1', 'p_right', 'p_top']], 3: [['p_left', 'v0', 'v1', 'p_right']], 4: [['v2', 'p_bottom', 'p_right']], 5: [['v0', 'p_top', 'p_left'], ['v2', 'p_right', 'p_bottom']], 6: [['p_top', 'v1', 'v2', 'p_bottom']], 7: [['p_left', 'v0', 'v1', 'v2', 'p_bottom']], 8: [['v3', 'p_left', 'p_bottom']], 9: [['p_top', 'v0', 'v3', 'p_bottom']], 10: [['p_top', 'v1', 'p_right'], ['p_bottom', 'v3', 'p_left']], ...}<br>
+<strong>TERRAIN_TYPES</strong> = [&lt;constants.TerrainType object&gt;, &lt;constants.TerrainType object&gt;, &lt;constants.TerrainType object&gt;, &lt;constants.TerrainType object&gt;, &lt;constants.TerrainType object&gt;]<br>
+<strong>THRESHOLD</strong> = 0.5<br>
+<strong>TROOP_D</strong> = 14<br>
+<strong>TROOP_HEALTH</strong> = 100<br>
+<strong>TROOP_R</strong> = 7<br>
+<strong>WATER</strong> = &lt;constants.TerrainType object&gt;</td></tr></table>
+</body></html>
